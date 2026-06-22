@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBERTRACK - 改变你的出行方式</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 实现类似 SpaceX 官网的整屏滚动效果 (Scroll Snap) */
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+        }
+        section {
+            scroll-snap-align: start;
+        }
+        /* 隐藏滚动条但保留滚动功能 */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-black text-white font-sans antialiased m-0 p-0">
+
+    <header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-8 md:px-12 h-20 bg-gradient-to-b from-black/70 to-transparent">
+        <div class="text-xl font-black tracking-widest text-white">
+            <a href="#">CYBERTRACK</a>
+        </div>
+        
+        <nav class="hidden md:flex space-x-6 text-xs font-bold tracking-widest uppercase">
+            <a href="#model-s" class="hover:border-b-2 border-white pb-1 transition-all">MODEL S (城市款)</a>
+            <a href="#model-x" class="hover:border-b-2 border-white pb-1 transition-all">MODEL X (越野款)</a>
+            <a href="#technology" class="hover:border-b-2 border-white pb-1 transition-all">动力技术</a>
+            <button onclick="openContactModal()" class="hover:border-b-2 border-white pb-1 transition-all uppercase">联系我们</button>
+        </nav>
+
+        <div class="text-xs font-bold tracking-widest uppercase border border-white px-4 py-2 hover:bg-white hover:text-black transition-all duration-300 cursor-pointer">
+            立即预订
+        </div>
+    </header>
+
+
+    <section id="model-s" class="relative h-screen w-full flex items-end justify-start pb-24 px-8 md:px-24 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1920&q=80" 
+             alt="Model S" 
+             class="absolute inset-0 w-full h-full object-cover z-0 brightness-75">
+        
+        <div class="relative z-10 max-w-xl space-y-4">
+            <p class="text-sm font-tracking tracking-widest uppercase text-gray-300">全新发布</p>
+            <h1 class="text-4xl md:text-6xl font-black tracking-tighter uppercase">CYBERTRACK - S</h1>
+            <p class="text-sm md:text-base text-gray-300 font-light max-w-md">
+                专为城市通勤打造的智能电动车。120公里超长续航，隐藏式一体化电池设计。
+            </p>
+            <div class="pt-4">
+                <a href="#" class="inline-block text-xs font-bold tracking-widest uppercase border-2 border-white px-8 py-4 hover:bg-white hover:text-black transition-all duration-300">
+                    了解详情
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="model-x" class="relative h-screen w-full flex items-end justify-start pb-24 px-8 md:px-24 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&w=1920&q=80" 
+             alt="Model X" 
+             class="absolute inset-0 w-full h-full object-cover z-0 brightness-50">
+        
+        <div class="relative z-10 max-w-xl space-y-4">
+            <p class="text-sm font-tracking tracking-widest uppercase text-gray-300">性能怪兽</p>
+            <h1 class="text-4xl md:text-6xl font-black tracking-tighter uppercase">CYBERTRACK - X</h1>
+            <p class="text-sm md:text-base text-gray-300 font-light max-w-md">
+                征服全地形。搭载 750W 高功率电机与全地形防刺胎，无视泥泞与暴风雨。
+            </p>
+            <div class="pt-4">
+                <a href="#" class="inline-block text-xs font-bold tracking-widest uppercase border-2 border-white px-8 py-4 hover:bg-white hover:text-black transition-all duration-300">
+                    配置您的战车
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="technology" class="relative h-screen w-full flex items-center justify-center px-8 md:px-24 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=1920&q=80" 
+             alt="Technology" 
+             class="absolute inset-0 w-full h-full object-cover z-0 brightness-50">
+        
+        <div class="relative z-10 w-full max-w-4xl bg-black/40 backdrop-blur-md p-8 md:p-12 border border-white/10 rounded-sm">
+            <h2 class="text-2xl md:text-4xl font-black tracking-widest uppercase mb-8 border-b border-white/20 pb-4">
+                技术规格 / PERFORMANCE
+            </h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="space-y-1">
+                    <p class="text-3xl md:text-5xl font-black tracking-tight">45 km/h</p>
+                    <p class="text-xs font-bold tracking-widest uppercase text-gray-400">最高时速</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-3xl md:text-5xl font-black tracking-tight">150 km</p>
+                    <p class="text-xs font-bold tracking-widest uppercase text-gray-400">最大续航</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-3xl md:text-5xl font-black tracking-tight">2.5 h</p>
+                    <p class="text-xs font-bold tracking-widest uppercase text-gray-400">闪充时间</p>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-3xl md:text-5xl font-black tracking-tight">18 kg</p>
+                    <p class="text-xs font-bold tracking-widest uppercase text-gray-400">超轻碳纤维</p>
+                </div>
+            </div>
+
+            <p class="text-xs text-gray-400 text-center mt-12 font-light">
+                *以上数据基于标准实验室测试环境，实际续航里程可能因骑行者体重及路况有所不同。
+            </p>
+        </div>
+    </section>
+
+
+    <div id="contact-modal" class="hidden fixed inset-0 w-full h-full z-[100] bg-black/80 backdrop-blur-md items-center justify-center p-4 transition-all duration-300">
+        
+        <div class="relative bg-black border border-white/20 p-8 md:p-10 max-w-2xl w-full text-left space-y-6">
+            
+            <button onclick="closeContactModal()" class="absolute top-4 right-6 text-2xl font-light hover:text-gray-400 transition-colors">&times;</button>
+            
+            <h3 class="text-xl md:text-2xl font-black tracking-widest uppercase border-b border-white/20 pb-2">
+                联系我们 / CONTACT US
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                
+                <div class="space-y-4 text-sm font-light">
+                    <div>
+                        <p class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-1">服务电话</p>
+                        <p class="text-base font-medium tracking-wide hover:text-gray-300">
+                            <a href="tel:400-123-4567">400-123-4567</a>
+                        </p>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-1">体验中心（门店位置）</p>
+                        <p class="text-gray-200 leading-relaxed">
+                            北京市朝阳区科技园区未来大道 88 号 CYBER 旗舰店
+                        </p>
+                        <a href="https://maps.google.com" target="_blank" class="inline-block text-[11px] font-bold tracking-widest uppercase underline text-gray-400 hover:text-white mt-1">
+                            在地图中查看 &rarr;
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col items-center justify-center border-t md:border-t-0 md:border-l border-white/10 pt-6 md:pt-0 md:pl-6">
+                    <p class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-3">微信扫码关注 / 预约试骑</p>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.spacex.com" 
+                         alt="微信二维码" 
+                         class="w-36 h-36 border border-white/20 p-2 bg-white">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="bg-black py-8 border-t border-white/10 text-center text-[10px] tracking-widest text-gray-500 uppercase space-y-2 md:space-y-0 md:space-x-6">
+        <span>CYBERTRACK © 2026</span>
+        <a href="#" class="hover:text-white transition-colors">隐私政策</a>
+        <button onclick="openContactModal()" class="hover:text-white transition-colors uppercase">联系我们</button>
+    </footer>
+
+    <script>
+        const modal = document.getElementById('contact-modal');
+
+        // 打开弹窗
+        function openContactModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            // 打开弹窗时阻止背景页面滚动，提升交互感
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        // 关闭弹窗
+        function closeContactModal() {
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            // 恢复背景页面滚动
+            document.body.style.overflow = 'auto';
+        }
+
+        // 优化体验：点击弹窗暗色背景处也能直接关闭弹窗
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeContactModal();
+            }
+        });
+    </script>
+
+</body>
+</html>
